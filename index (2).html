@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>School Practice Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+:root{--bg:#0d0f14;--bg2:#13161e;--card:#181c26;--border:rgba(255,255,255,.07);--text:#e8eaf0;--muted:#7a8090;--accent:#5b6af0;--accent2:#a78bfa;--glow:rgba(91,106,240,.35);--ok:#22c55e;--err:#f87171;--grad:linear-gradient(135deg,#5b6af0,#a78bfa);--fd:'Syne',sans-serif;--fb:'DM Sans',sans-serif;--r:16px;--sh:0 8px 32px rgba(0,0,0,.45);--t:.3s ease}
+[data-theme=light]{--bg:#f0f2f8;--bg2:#e4e7f0;--card:#fff;--border:rgba(0,0,0,.08);--text:#1a1d2e;--muted:#5a6070;--glow:rgba(91,106,240,.15);--sh:0 8px 32px rgba(0,0,0,.1)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--bg);color:var(--text);line-height:1.7;transition:background var(--t),color var(--t);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+.container{max-width:1160px;margin:0 auto;padding:0 24px}
+.section{padding:100px 0}
+.grad-text{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sec-label{display:inline-block;font-family:var(--fd);font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);background:rgba(91,106,240,.12);padding:6px 16px;border-radius:100px;border:1px solid rgba(91,106,240,.25);margin-bottom:16px}
+.sec-title{font-family:var(--fd);font-size:clamp(2rem,4vw,3rem);font-weight:800;line-height:1.15;margin-bottom:16px}
+.sec-sub{color:var(--muted);max-width:560px;margin-bottom:52px;font-size:1.05rem}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:10px;font-family:var(--fd);font-weight:700;font-size:.95rem;cursor:pointer;transition:transform var(--t),box-shadow var(--t),background var(--t),color var(--t);border:none}
+.btn-p{background:var(--grad);color:#fff;box-shadow:0 4px 20px var(--glow)}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 8px 30px var(--glow)}
+.btn-o{background:transparent;color:var(--text);border:1.5px solid var(--border)}
+.btn-o:hover{background:var(--card);border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.btn-full{width:100%;justify-content:center}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+.reveal.vis{opacity:1;transform:translateY(0)}
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:20px 0;transition:background var(--t),padding var(--t)}
+.nav.sc{background:rgba(13,15,20,.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 1px 0 var(--border);padding:12px 0}
+[data-theme=light] .nav.sc{background:rgba(240,242,248,.92)}
+.nav-wrap{max-width:1160px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.nav-logo{font-family:var(--fd);font-size:1.2rem;font-weight:700;display:flex;align-items:center;gap:8px}
+.logo-hex{font-size:1.5rem;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-a{font-family:var(--fd);font-size:.88rem;font-weight:600;color:var(--muted);padding:8px 14px;border-radius:8px;transition:color var(--t),background var(--t)}
+.nav-a:hover,.nav-a.act{color:var(--text);background:var(--card)}
+.nav-act{display:flex;align-items:center;gap:10px}
+.theme-btn{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all var(--t)}
+.theme-btn:hover{border-color:var(--accent);color:var(--accent)}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;z-index:1001}
+.burger span{display:block;width:24px;height:2px;background:var(--text);border-radius:2px;transition:all var(--t)}
+.burger.op span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.op span:nth-child(2){opacity:0}
+.burger.op span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;padding:120px 24px 80px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.35}
+.b1{width:600px;height:600px;background:radial-gradient(circle,#5b6af0,transparent 70%);top:-100px;left:-100px;animation:bm 10s ease-in-out infinite alternate}
+.b2{width:500px;height:500px;background:radial-gradient(circle,#a78bfa,transparent 70%);bottom:-100px;right:-80px;animation:bm 14s ease-in-out infinite alternate-reverse}
+@keyframes bm{from{transform:translate(0,0)}to{transform:translate(40px,30px)}}
+.grid-ov{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 10%,transparent 100%)}
+.hero-content{max-width:700px;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(91,106,240,.12);border:1px solid rgba(91,106,240,.3);color:var(--accent2);font-size:.82rem;font-weight:600;padding:6px 16px;border-radius:100px;margin-bottom:24px;font-family:var(--fd)}
+.hero-h1{font-family:var(--fd);font-size:clamp(2.8rem,6vw,5rem);font-weight:800;line-height:1.1;margin-bottom:24px}
+.hero-p{font-size:1.1rem;color:var(--muted);max-width:520px;margin-bottom:36px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:52px}
+.hero-stats{display:flex;gap:40px}
+.stat{display:flex;flex-direction:column;gap:4px}
+.stat-n{font-family:var(--fd);font-size:2rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat span:last-child{font-size:.78rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.hero-card{position:absolute;right:8%;top:50%;transform:translateY(-50%);background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:24px 28px;display:flex;align-items:center;gap:16px;box-shadow:var(--sh);font-family:var(--fd);z-index:1;animation:fl 5s ease-in-out infinite}
+.hero-card i{font-size:2rem;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-card p{font-size:.93rem;color:var(--muted);line-height:1.5}
+.hero-card b{color:var(--text);display:block}
+@keyframes fl{0%,100%{transform:translateY(-50%)}50%{transform:translateY(calc(-50% - 12px))}}
+/* ABOUT */
+.about{background:var(--bg2)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;margin-top:48px}
+.about-text p{color:var(--muted);margin-bottom:20px;font-size:1.03rem}
+.ab-list{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.ab-list li{display:flex;align-items:center;gap:12px;font-size:.97rem}
+.ab-list li i{color:var(--ok);font-size:1.1rem;flex-shrink:0}
+.feats{display:flex;flex-direction:column;gap:20px}
+.feat{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:28px;transition:transform var(--t),box-shadow var(--t),border-color var(--t)}
+.feat:hover{transform:translateY(-4px);box-shadow:var(--sh);border-color:var(--accent)}
+.feat-ic{width:48px;height:48px;border-radius:10px;background:rgba(91,106,240,.12);display:flex;align-items:center;justify-content:center;margin-bottom:14px;font-size:1.3rem}
+.feat-ic i{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.feat h3{font-family:var(--fd);font-size:1.08rem;font-weight:700;margin-bottom:8px}
+.feat p{color:var(--muted);font-size:.93rem}
+/* SKILLS */
+.sk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.sk-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:30px 26px;transition:transform var(--t),box-shadow var(--t),border-color var(--t)}
+.sk-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px var(--glow);border-color:var(--accent)}
+.sk-icon{font-size:2.2rem;margin-bottom:16px;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sk-card h3{font-family:var(--fd);font-size:1.07rem;font-weight:700;margin-bottom:8px}
+.sk-card p{color:var(--muted);font-size:.88rem;margin-bottom:18px}
+.sk-bar{height:5px;background:var(--bg2);border-radius:100px;overflow:hidden;margin-bottom:8px}
+.sk-fill{height:100%;background:var(--grad);border-radius:100px;width:0;transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+.sk-lv{font-size:.76rem;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+/* GALLERY */
+.gallery{background:var(--bg2)}
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gal-item{position:relative;border-radius:var(--r);overflow:hidden;cursor:pointer;border:1px solid var(--border)}
+.gal-item.big{grid-column:1/3}
+.gal-ph{background:var(--card);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;font-size:3rem;transition:transform var(--t)}
+.gal-item.big .gal-ph{aspect-ratio:16/7;font-size:5rem}
+.gal-item:hover .gal-ph{transform:scale(1.05)}
+.gal-ph i{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.gal-ov{position:absolute;bottom:0;left:0;right:0;padding:16px 20px;background:linear-gradient(transparent,rgba(0,0,0,.72));opacity:0;transition:opacity var(--t)}
+.gal-item:hover .gal-ov{opacity:1}
+.gal-ov span{color:#fff;font-family:var(--fd);font-weight:600;font-size:.88rem}
+/* CONTACT */
+.ct-wrap{display:grid;grid-template-columns:1fr 1.6fr;gap:60px;align-items:start}
+.ct-info{display:flex;flex-direction:column;gap:26px;padding-top:8px}
+.inf-item{display:flex;align-items:flex-start;gap:16px}
+.inf-item>i{width:44px;height:44px;border-radius:10px;background:rgba(91,106,240,.12);display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--accent);flex-shrink:0}
+.inf-item div{display:flex;flex-direction:column;gap:2px}
+.inf-item b{font-family:var(--fd);font-weight:700;font-size:.88rem}
+.inf-item span{color:var(--muted);font-size:.88rem}
+.soc{display:flex;gap:10px;margin-top:6px}
+.soc a{width:42px;height:42px;border-radius:10px;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--muted);transition:all var(--t)}
+.soc a:hover{border-color:var(--accent);color:var(--accent);background:rgba(91,106,240,.1)}
+.ct-form{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:40px;display:flex;flex-direction:column;gap:18px}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.f-grp{display:flex;flex-direction:column;gap:7px}
+.f-grp label{font-family:var(--fd);font-size:.8rem;font-weight:700;letter-spacing:.05em;color:var(--muted);text-transform:uppercase}
+.f-grp input,.f-grp textarea{background:var(--bg2);border:1.5px solid var(--border);border-radius:9px;padding:13px 15px;color:var(--text);font-family:var(--fb);font-size:.96rem;outline:none;transition:border-color var(--t),box-shadow var(--t);resize:vertical}
+.f-grp input:focus,.f-grp textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+.f-grp input::placeholder,.f-grp textarea::placeholder{color:var(--muted);opacity:.6}
+.err{font-size:.8rem;color:var(--err);min-height:1em;display:block}
+.f-grp.bad input,.f-grp.bad textarea{border-color:var(--err);box-shadow:0 0 0 3px rgba(248,113,113,.15)}
+.f-ok{display:none;align-items:center;gap:10px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.3);color:var(--ok);border-radius:9px;padding:13px 17px;font-weight:600;font-family:var(--fd);font-size:.93rem}
+.f-ok.show{display:flex}
+/* FOOTER */
+.footer{background:var(--bg2);border-top:1px solid var(--border);padding:60px 0 0}
+.ft-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:60px;padding-bottom:48px;border-bottom:1px solid var(--border)}
+.ft-brand .nav-logo{margin-bottom:14px;font-size:1.25rem}
+.ft-brand p{color:var(--muted);font-size:.88rem;max-width:260px}
+.ft-nav{display:flex;flex-direction:column;gap:11px}
+.ft-nav h4{font-family:var(--fd);font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:4px}
+.ft-nav a{color:var(--muted);font-size:.88rem;transition:color var(--t)}
+.ft-nav a:hover{color:var(--accent)}
+.ft-bot{padding:22px 0;text-align:center;color:var(--muted);font-size:.83rem}
+.ft-bot i{color:#f87171}
+.top-btn{position:fixed;bottom:32px;right:32px;width:48px;height:48px;border-radius:50%;background:var(--grad);color:#fff;border:none;font-size:1rem;cursor:pointer;box-shadow:0 4px 20px var(--glow);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity var(--t),transform var(--t);z-index:999;display:flex;align-items:center;justify-content:center}
+.top-btn.vis{opacity:1;pointer-events:auto;transform:translateY(0)}
+.top-btn:hover{transform:translateY(-3px)}
+@media(max-width:1000px){.sk-grid{grid-template-columns:repeat(2,1fr)}.about-grid{grid-template-columns:1fr;gap:40px}.ct-wrap{grid-template-columns:1fr}.ft-top{grid-template-columns:1fr 1fr}.ft-brand{grid-column:1/-1}}
+@media(max-width:768px){.nav-links{display:none;flex-direction:column;position:fixed;inset:0;background:var(--bg);justify-content:center;align-items:center;gap:8px;z-index:900}.nav-links.op{display:flex}.nav-a{font-size:1.5rem;padding:14px 24px}.burger{display:flex}.hero{padding-top:100px}.hero-card{display:none}.hero-stats{gap:22px}.sk-grid{grid-template-columns:1fr}.gal-grid{grid-template-columns:1fr 1fr}.gal-item.big{grid-column:1/-1}.f-row{grid-template-columns:1fr}.ft-top{grid-template-columns:1fr;gap:28px}.ct-form{padding:26px 20px}}
+@media(max-width:480px){.hero-h1{font-size:2.4rem}.gal-grid{grid-template-columns:1fr}.gal-item.big{grid-column:1}.section{padding:70px 0}}
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <div class="nav-wrap">
+    <a href="#home" class="nav-logo"><span class="logo-hex">&#x2B21;</span><span>Practice<b>Hub</b></span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" class="nav-a">Главная</a>
+      <a href="#about" class="nav-a">О практике</a>
+      <a href="#skills" class="nav-a">Навыки</a>
+      <a href="#gallery" class="nav-a">Галерея</a>
+      <a href="#contact" class="nav-a">Контакт</a>
+    </nav>
+    <div class="nav-act">
+      <button class="theme-btn" id="themeBtn" aria-label="Тема"><i class="fa-solid fa-moon" id="themeIco"></i></button>
+      <button class="burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-bg"><div class="blob b1"></div><div class="blob b2"></div><div class="grid-ov"></div></div>
+  <div class="hero-content">
+    <div class="hero-badge reveal"><i class="fa-solid fa-bolt"></i> Школьная практика 2025</div>
+    <h1 class="hero-h1 reveal">Твой старт<br/><span class="grad-text">в профессию</span></h1>
+    <p class="hero-p reveal">School Practice Hub — место, где школьники получают реальный опыт, прокачивают навыки и строят будущую карьеру уже сегодня.</p>
+    <div class="hero-btns reveal">
+      <a href="#about" class="btn btn-p">Узнать больше <i class="fa-solid fa-arrow-right"></i></a>
+      <a href="#contact" class="btn btn-o">Связаться</a>
+    </div>
+    <div class="hero-stats reveal">
+      <div class="stat"><span class="stat-n" data-target="120">0</span><span>Участников</span></div>
+      <div class="stat"><span class="stat-n" data-target="14">0</span><span>Направлений</span></div>
+      <div class="stat"><span class="stat-n" data-target="98">0</span><span>% довольных</span></div>
+    </div>
+  </div>
+  <div class="hero-card reveal"><i class="fa-solid fa-graduation-cap"></i><p>Летняя практика<br/><b>уже открыта!</b></p></div>
+</section>
+
+<section class="about section" id="about">
+  <div class="container">
+    <div class="sec-label reveal">О практике</div>
+    <h2 class="sec-title reveal">Что такое<br/><span class="grad-text">School Practice?</span></h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>School Practice Hub — это программа, которая соединяет школьников с реальными проектами и наставниками. Мы верим, что лучший способ научиться — это делать настоящую работу.</p>
+        <p>За время практики ты окунёшься в рабочую среду, познакомишься с профессионалами и добавишь первые строки в своё резюме.</p>
+        <ul class="ab-list">
+          <li><i class="fa-solid fa-check-circle"></i> Реальные проекты с живыми задачами</li>
+          <li><i class="fa-solid fa-check-circle"></i> Наставник на каждом этапе</li>
+          <li><i class="fa-solid fa-check-circle"></i> Сертификат по итогам</li>
+          <li><i class="fa-solid fa-check-circle"></i> Нетворкинг с лучшими командами</li>
+        </ul>
+      </div>
+      <div class="feats">
+        <div class="feat reveal"><div class="feat-ic"><i class="fa-solid fa-rocket"></i></div><h3>Быстрый старт</h3><p>Погружение с первого дня. Никаких скучных лекций — только практика.</p></div>
+        <div class="feat reveal"><div class="feat-ic"><i class="fa-solid fa-users"></i></div><h3>Командная работа</h3><p>Учись работать в команде, общаться и распределять задачи.</p></div>
+        <div class="feat reveal"><div class="feat-ic"><i class="fa-solid fa-trophy"></i></div><h3>Признание</h3><p>Лучшие участники получают призы и рекомендации от партнёров.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="skills">
+  <div class="container">
+    <div class="sec-label reveal">Навыки</div>
+    <h2 class="sec-title reveal">Что ты <span class="grad-text">освоишь</span></h2>
+    <p class="sec-sub reveal">Каждое направление — набор компетенций, востребованных на рынке уже сейчас.</p>
+    <div class="sk-grid">
+      <div class="sk-card reveal"><div class="sk-icon"><i class="fa-brands fa-html5"></i></div><h3>Веб-разработка</h3><p>HTML, CSS, JavaScript — создавай сайты с нуля.</p><div class="sk-bar"><div class="sk-fill" data-w="85"></div></div><span class="sk-lv">Средний уровень</span></div>
+      <div class="sk-card reveal"><div class="sk-icon"><i class="fa-solid fa-palette"></i></div><h3>UI/UX Дизайн</h3><p>Figma, прототипы, пользовательский опыт.</p><div class="sk-bar"><div class="sk-fill" data-w="75"></div></div><span class="sk-lv">Начальный → средний</span></div>
+      <div class="sk-card reveal"><div class="sk-icon"><i class="fa-solid fa-database"></i></div><h3>Базы данных</h3><p>SQL, основы работы с данными и запросами.</p><div class="sk-bar"><div class="sk-fill" data-w="60"></div></div><span class="sk-lv">Начальный уровень</span></div>
+      <div class="sk-card reveal"><div class="sk-icon"><i class="fa-brands fa-python"></i></div><h3>Python</h3><p>Скрипты, автоматизация, первые шаги в Data Science.</p><div class="sk-bar"><div class="sk-fill" data-w="70"></div></div><span class="sk-lv">Начальный → средний</span></div>
+      <div class="sk-card reveal"><div class="sk-icon"><i class="fa-solid fa-chart-line"></i></div><h3>Маркетинг</h3><p>SMM, контент, аналитика и продвижение проектов.</p><div class="sk-bar"><div class="sk-fill" data-w="80"></div></div><span class="sk-lv">Средний уровень</span></div>
+      <div class="sk-card reveal"><div class="sk-icon"><i class="fa-solid fa-robot"></i></div><h3>ИИ-инструменты</h3><p>Работа с AI-ассистентами, промпт-инжиниринг.</p><div class="sk-bar"><div class="sk-fill" data-w="65"></div></div><span class="sk-lv">Базовый уровень</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery section" id="gallery">
+  <div class="container">
+    <div class="sec-label reveal">Галерея</div>
+    <h2 class="sec-title reveal">Моменты <span class="grad-text">практики</span></h2>
+    <div class="gal-grid">
+      <div class="gal-item big reveal"><div class="gal-ph"><i class="fa-solid fa-laptop-code"></i></div><div class="gal-ov"><span>День 1: Онбординг</span></div></div>
+      <div class="gal-item reveal"><div class="gal-ph"><i class="fa-solid fa-users-gear"></i></div><div class="gal-ov"><span>Командный хакатон</span></div></div>
+      <div class="gal-item reveal"><div class="gal-ph"><i class="fa-solid fa-chalkboard-user"></i></div><div class="gal-ov"><span>Лекция от наставника</span></div></div>
+      <div class="gal-item reveal"><div class="gal-ph"><i class="fa-solid fa-award"></i></div><div class="gal-ov"><span>Вручение сертификатов</span></div></div>
+      <div class="gal-item reveal"><div class="gal-ph"><i class="fa-solid fa-mug-hot"></i></div><div class="gal-ov"><span>Неформальные встречи</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="container">
+    <div class="sec-label reveal">Контакт</div>
+    <h2 class="sec-title reveal">Напиши <span class="grad-text">нам</span></h2>
+    <p class="sec-sub reveal">Есть вопросы? Хочешь записаться? Заполни форму — ответим в течение 24 часов.</p>
+    <div class="ct-wrap">
+      <div class="ct-info reveal">
+        <div class="inf-item"><i class="fa-solid fa-location-dot"></i><div><b>Адрес</b><span>ул. Школьная, 1, Бишкек</span></div></div>
+        <div class="inf-item"><i class="fa-solid fa-envelope"></i><div><b>Email</b><span>hello@practicehub.kg</span></div></div>
+        <div class="inf-item"><i class="fa-solid fa-phone"></i><div><b>Телефон</b><span>+996 700 000 000</span></div></div>
+        <div class="soc">
+          <a href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        </div>
+      </div>
+      <form class="ct-form reveal" id="ctForm" novalidate>
+        <div class="f-row">
+          <div class="f-grp"><label for="nm">Имя</label><input type="text" id="nm" placeholder="Твоё имя" required/><span class="err" id="nmE"></span></div>
+          <div class="f-grp"><label for="em">Email</label><input type="email" id="em" placeholder="email@example.com" required/><span class="err" id="emE"></span></div>
+        </div>
+        <div class="f-grp"><label for="sb">Тема</label><input type="text" id="sb" placeholder="О чём вопрос?" required/><span class="err" id="sbE"></span></div>
+        <div class="f-grp"><label for="mg">Сообщение</label><textarea id="mg" rows="5" placeholder="Напиши подробнее..." required></textarea><span class="err" id="mgE"></span></div>
+        <button type="submit" class="btn btn-p btn-full">Отправить <i class="fa-solid fa-paper-plane"></i></button>
+        <div class="f-ok" id="fOk"><i class="fa-solid fa-circle-check"></i> Сообщение отправлено! Скоро ответим.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <a href="#home" class="nav-logo"><span class="logo-hex">&#x2B21;</span><span>Practice<b>Hub</b></span></a>
+        <p>Школьная практика нового поколения. Реальный опыт — уже сейчас.</p>
+      </div>
+      <div class="ft-nav"><h4>Навигация</h4><a href="#home">Главная</a><a href="#about">О практике</a><a href="#skills">Навыки</a><a href="#gallery">Галерея</a><a href="#contact">Контакт</a></div>
+      <div class="ft-nav"><h4>Контакты</h4><a href="mailto:hello@practicehub.kg">hello@practicehub.kg</a><a href="#">+996 700 000 000</a><a href="#">Telegram</a><a href="#">Instagram</a></div>
+    </div>
+    <div class="ft-bot"><p>&#169; 2025 School Practice Hub. Создано с <i class="fa-solid fa-heart"></i> для школьного проекта.</p></div>
+  </div>
+</footer>
+
+<button class="top-btn" id="topBtn" aria-label="Наверх"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script>
+const nav=document.getElementById('nav'),topBtn=document.getElementById('topBtn'),burger=document.getElementById('burger'),navLinks=document.getElementById('navLinks'),themeBtn=document.getElementById('themeBtn'),themeIco=document.getElementById('themeIco');
+window.addEventListener('scroll',()=>{nav.classList.toggle('sc',scrollY>60);topBtn.classList.toggle('vis',scrollY>400);document.querySelectorAll('section[id]').forEach(s=>{if(scrollY>=s.offsetTop-130){document.querySelectorAll('.nav-a').forEach(a=>a.classList.remove('act'));const ac=document.querySelector('.nav-a[href="#'+s.id+'"]');if(ac)ac.classList.add('act')}})});
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:'smooth'})})});
+topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+burger.addEventListener('click',()=>{const op=navLinks.classList.toggle('op');burger.classList.toggle('op',op);document.body.style.overflow=op?'hidden':''});
+navLinks.querySelectorAll('.nav-a').forEach(a=>{a.addEventListener('click',()=>{navLinks.classList.remove('op');burger.classList.remove('op');document.body.style.overflow=''})});
+(function(){setTheme(localStorage.getItem('theme')||'dark')})();
+themeBtn.addEventListener('click',()=>{setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark')});
+function setTheme(t){document.documentElement.setAttribute('data-theme',t);localStorage.setItem('theme',t);themeIco.className=t==='dark'?'fa-solid fa-moon':'fa-solid fa-sun'}
+const ro=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');ro.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+const bo=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting){const f=e.target.querySelector('.sk-fill');if(f)setTimeout(()=>{f.style.width=f.dataset.w+'%'},200);bo.unobserve(e.target)}})},{threshold:.3});
+document.querySelectorAll('.sk-card').forEach(c=>bo.observe(c));
+const co=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.stat-n').forEach(el=>{const tg=+el.dataset.target,dur=1600,st=performance.now();const step=now=>{const p=Math.min((now-st)/dur,1);el.textContent=Math.round((1-Math.pow(1-p,3))*tg);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)});co.unobserve(e.target)}})},{threshold:.5});
+const hs=document.querySelector('.hero-stats');if(hs)co.observe(hs);
+document.addEventListener('mousemove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;const b1=document.querySelector('.b1'),b2=document.querySelector('.b2');if(b1)b1.style.transform='translate('+x*25+'px,'+y*25+'px)';if(b2)b2.style.transform='translate('+x*-20+'px,'+y*-20+'px)'});
+const form=document.getElementById('ctForm'),fOk=document.getElementById('fOk');
+form.addEventListener('submit',e=>{e.preventDefault();if(validate())send()});
+function validate(){let ok=true;const nm=document.getElementById('nm');if(nm.value.trim().length<2){showE('nmE',nm,'Введите имя (мин. 2 символа)');ok=false}else clrE('nmE',nm);const em=document.getElementById('em');if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())){showE('emE',em,'Некорректный email');ok=false}else clrE('emE',em);const sb=document.getElementById('sb');if(sb.value.trim().length<3){showE('sbE',sb,'Тема слишком короткая');ok=false}else clrE('sbE',sb);const mg=document.getElementById('mg');if(mg.value.trim().length<10){showE('mgE',mg,'Сообщение слишком короткое');ok=false}else clrE('mgE',mg);return ok}
+function showE(id,inp,msg){document.getElementById(id).textContent=msg;inp.closest('.f-grp').classList.add('bad')}
+function clrE(id,inp){document.getElementById(id).textContent='';inp.closest('.f-grp').classList.remove('bad')}
+form.querySelectorAll('input,textarea').forEach(f=>{f.addEventListener('input',()=>clrE(f.id+'E',f))});
+function send(){const btn=form.querySelector('button[type=submit]');btn.disabled=true;btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Отправка...';setTimeout(()=>{form.reset();btn.disabled=false;btn.innerHTML='Отправить <i class="fa-solid fa-paper-plane"></i>';fOk.classList.add('show');setTimeout(()=>fOk.classList.remove('show'),5000)},1500)}
+</script>
+</body>
+</html>
